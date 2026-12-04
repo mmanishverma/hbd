@@ -1,0 +1,247 @@
+:root {
+  --line: #f3e6d8;
+  --bg1: #1d1726;
+  --bg2: #0e0b13;
+  --fade: 2.8s;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 35%, var(--bg1), var(--bg2) 75%);
+  color: var(--line);
+  font-family: "Quicksand", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.stage {
+  position: relative;
+  width: min(92vw, 820px);
+  aspect-ratio: 4 / 3;
+  max-height: 78vh;
+}
+
+#scene { width: 100%; height: 100%; display: block; }
+
+/* ---------- Outline drawing (initial state) ---------- */
+.part {
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill-opacity: 0;
+  transition: fill-opacity var(--fade) ease, stroke var(--fade) ease;
+}
+
+/* Pastel palette, revealed after the curtain opens */
+.wood        { fill: #d9c2a7; }
+.wood-dark   { fill: #c4a88a; }
+.plate       { fill: #e6edf5; }
+.plate-rim   { fill: #f4f7fb; }
+.sponge      { fill: #a98676; }   /* pastel chocolate sponge */
+.cream       { fill: #fff4ec; }
+.cream-top   { fill: #fff7f1; }
+.shaving     { fill: none; stroke-width: 2.4; }
+.rosette     { fill: #fff9f4; }
+.cherry      { fill: #e98fa0; }   /* pastel cherry */
+.stem        { fill: none; }
+.candle-body { fill: #cfe6f7; }
+.candle-stripe { fill: none; }
+.wick        { fill: none; }
+
+.colored .part         { fill-opacity: 1; stroke: rgba(60, 40, 40, 0.55); }
+.colored .shaving      { stroke: #7a5646; }
+.colored .candle-stripe{ stroke: #f2a7bd; stroke-width: 4; }
+.colored .wick         { stroke: #3a2a20; }
+.colored .stem         { stroke: #8aa86f; }
+
+/* ---------- Flame ---------- */
+#flame {
+  fill: url(#flameGrad);
+  fill-opacity: 0;
+  stroke: #ffe9a8;
+  stroke-width: 1.6;
+  transform-origin: 400px 190px;
+  transform-box: view-box;
+  animation: flicker 0.18s infinite alternate ease-in-out;
+  transition: fill-opacity 1.5s ease, opacity 0.35s ease;
+}
+#glow {
+  opacity: 0.15;
+  transform-origin: 400px 172px;
+  transform-box: view-box;
+  transition: opacity 1.5s ease;
+}
+
+/* Lit + glowing: bright ↔ dull */
+.glowing #flame { fill-opacity: 1; stroke: #ffcf4d; animation: flicker 0.18s infinite alternate ease-in-out, brightdull 2.4s infinite ease-in-out; }
+.glowing #glow  { animation: glowpulse 2.4s infinite ease-in-out; }
+
+@keyframes flicker {
+  0%   { transform: scale(1, 1) rotate(-1.5deg); }
+  100% { transform: scale(0.94, 1.06) rotate(1.5deg); }
+}
+@keyframes brightdull {
+  0%, 100% { filter: brightness(1.35) drop-shadow(0 0 10px #ffe066); }
+  50%      { filter: brightness(0.75) drop-shadow(0 0 3px #ffb300); }
+}
+@keyframes glowpulse {
+  0%, 100% { opacity: 1;    transform: scale(1.15); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Blown out */
+.out #flame { opacity: 0; animation: none; }
+.out #glow  { opacity: 0; animation: none; }
+
+#smoke path {
+  fill: none;
+  stroke: #cfcfd6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+}
+.out #smoke path { animation: smoke 2.6s ease-out forwards; }
+.out #smoke path:nth-child(2) { animation-delay: 0.25s; }
+@keyframes smoke {
+  0%   { opacity: 0.85; stroke-dashoffset: 120; transform: translateY(0); }
+  100% { opacity: 0;    stroke-dashoffset: 0;   transform: translateY(-40px); }
+}
+
+/* ---------- Happy Birthday (cursive, written on) ---------- */
+#hbd {
+  font-family: "Great Vibes", cursive;
+  font-size: 84px;
+  fill: #ffd6e2;
+  fill-opacity: 0;
+  stroke: #ffd6e2;
+  stroke-width: 1.4;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  opacity: 0;
+}
+.out #hbd {
+  opacity: 1;
+  animation: write 3.6s 0.8s ease-in-out forwards, inkfill 1.4s 3.8s ease forwards;
+}
+@keyframes write  { to { stroke-dashoffset: 0; } }
+@keyframes inkfill { to { fill-opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 190, 210, 0.6)); } }
+
+/* ---------- Curtain ---------- */
+.curtain {
+  position: absolute;
+  inset: 22% 4% 0 4%;           /* covers the table + cake area */
+  pointer-events: none;
+}
+.rod {
+  position: absolute;
+  top: -10px; left: -2%; right: -2%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(#e7d3b8, #a88d6c);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.panel {
+  position: absolute;
+  top: -6px; bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,0.16) 0px,
+      rgba(255,255,255,0.30) 14px,
+      rgba(255,255,255,0.10) 28px,
+      rgba(255,255,255,0.22) 42px),
+    linear-gradient(rgba(255,240,245,0.10), rgba(255,240,245,0.22));
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  transition: transform 2.6s cubic-bezier(.6,.05,.25,1);
+  animation: sway 6s ease-in-out infinite;
+}
+.panel.left  { left: 0;  transform-origin: left top;  border-radius: 0 0 40% 0 / 0 0 6% 0; }
+.panel.right { right: 0; transform-origin: right top; border-radius: 0 0 0 40% / 0 0 0 6%; }
+
+@keyframes sway {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.08); }
+}
+
+.opened .panel.left  { transform: scaleX(0.14); }
+.opened .panel.right { transform: scaleX(0.14); }
+
+/* breath ruffle */
+.ruffle .panel { animation: ruffle 0.5s ease-in-out 2; }
+@keyframes ruffle {
+  0%, 100% { transform: none; }
+  50%      { transform: skewX(2deg) translateY(-2px); }
+}
+
+/* ---------- Hint + Controls ---------- */
+.hint {
+  position: absolute;
+  bottom: -0.5rem; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.75;
+  margin: 0;
+  transition: opacity 0.6s;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.controls button {
+  font: inherit;
+  color: var(--line);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.controls button:hover { background: rgba(255,255,255,0.16); }
+.controls button.on { background: rgba(255,120,140,0.25); border-color: #ff9fb1; }
+
+.meter {
+  position: relative;
+  width: 120px; height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #9fe3c4, #ffd84a, #ff8fa3);
+  transition: width 60ms linear;
+}
+.meter-mark {
+  position: absolute; top: 0; bottom: 0;
+  width: 2px; background: #fff; left: 50%;
+}
+.sens { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.sens input { width: 90px; accent-color: #ff9fb1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, #flame, #glow { animation: none !important; }
+}

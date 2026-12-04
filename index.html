@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make a Wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 800 600" role="img" aria-label="A black forest cake with a lit candle on a table">
+      <defs>
+        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6b0" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#ffd84a" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffb300" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ff9a1f" />
+          <stop offset="45%" stop-color="#ffd23f" />
+          <stop offset="100%" stop-color="#fff8c4" />
+        </linearGradient>
+      </defs>
+
+      <!-- Happy Birthday text (hidden until the end) -->
+      <text id="hbd" x="400" y="98" text-anchor="middle">Happy Birthday</text>
+
+      <!-- Table -->
+      <g class="table">
+        <path class="part wood" d="M130,440 L670,440 L700,470 L100,470 Z" />
+        <rect class="part wood-dark" x="100" y="470" width="600" height="16" rx="3" />
+        <rect class="part wood-dark" x="135" y="486" width="20" height="110" />
+        <rect class="part wood-dark" x="645" y="486" width="20" height="110" />
+        <rect class="part wood-dark" x="250" y="486" width="14" height="80" />
+        <rect class="part wood-dark" x="536" y="486" width="14" height="80" />
+      </g>
+
+      <!-- Cake stand / plate -->
+      <ellipse class="part plate" cx="400" cy="420" rx="185" ry="22" />
+      <ellipse class="part plate-rim" cx="400" cy="416" rx="165" ry="16" />
+
+      <!-- Cake body -->
+      <g class="cake">
+        <!-- side -->
+        <path class="part sponge" d="M260,300 L260,405 A140,22 0 0 0 540,405 L540,300 Z" />
+        <!-- cream bands -->
+        <path class="part cream" d="M260,335 A140,22 0 0 0 540,335 L540,348 A140,22 0 0 1 260,348 Z" />
+        <path class="part cream" d="M260,370 A140,22 0 0 0 540,370 L540,382 A140,22 0 0 1 260,382 Z" />
+        <!-- chocolate shavings on the side -->
+        <g class="shavings">
+          <path class="part shaving" d="M285,315 q6,-6 12,0" />
+          <path class="part shaving" d="M330,322 q6,-6 12,0" />
+          <path class="part shaving" d="M380,326 q6,-6 12,0" />
+          <path class="part shaving" d="M430,326 q6,-6 12,0" />
+          <path class="part shaving" d="M478,322 q6,-6 12,0" />
+          <path class="part shaving" d="M515,315 q6,-6 12,0" />
+          <path class="part shaving" d="M300,360 q6,-6 12,0" />
+          <path class="part shaving" d="M355,364 q6,-6 12,0" />
+          <path class="part shaving" d="M410,366 q6,-6 12,0" />
+          <path class="part shaving" d="M465,364 q6,-6 12,0" />
+          <path class="part shaving" d="M505,358 q6,-6 12,0" />
+          <path class="part shaving" d="M290,396 q6,-6 12,0" />
+          <path class="part shaving" d="M345,404 q6,-6 12,0" />
+          <path class="part shaving" d="M400,406 q6,-6 12,0" />
+          <path class="part shaving" d="M455,404 q6,-6 12,0" />
+          <path class="part shaving" d="M500,398 q6,-6 12,0" />
+        </g>
+        <!-- top cream -->
+        <ellipse class="part cream-top" cx="400" cy="300" rx="140" ry="22" />
+        <!-- grated chocolate on top -->
+        <g class="top-choc">
+          <path class="part shaving" d="M340,298 l8,-3" />
+          <path class="part shaving" d="M372,306 l7,2" />
+          <path class="part shaving" d="M430,307 l8,-2" />
+          <path class="part shaving" d="M455,296 l6,3" />
+          <path class="part shaving" d="M360,290 l6,-2" />
+          <path class="part shaving" d="M440,289 l7,2" />
+        </g>
+        <!-- cream rosettes + cherries along the top rim -->
+        <g id="rosettes"></g>
+      </g>
+
+      <!-- Candle -->
+      <g class="candle">
+        <rect class="part candle-body" x="391" y="205" width="18" height="92" rx="3" />
+        <path class="part candle-stripe" d="M391,222 L409,212 M391,242 L409,232 M391,262 L409,252 M391,282 L409,272" />
+        <line class="part wick" x1="400" y1="205" x2="400" y2="193" />
+        <circle id="glow" cx="400" cy="172" r="70" fill="url(#glowGrad)" />
+        <path id="flame" d="M400,150 C410,166 414,176 409,186 C406,192 394,192 391,186 C386,176 390,166 400,150 Z" />
+        <g id="smoke">
+          <path d="M400,192 C392,176 408,166 398,150 C390,136 406,126 400,110" />
+          <path d="M402,192 C412,178 396,164 406,148 C414,134 398,124 404,104" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Curtain over the table -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+      <div class="rod"></div>
+      <div class="panel left"></div>
+      <div class="panel right"></div>
+    </div>
+
+    <p class="hint" id="hint">Tap “Start mic”, then blow gently at your screen</p>
+  </main>
+
+  <!-- Audio controls -->
+  <section class="controls" aria-label="Microphone controls">
+    <button id="micBtn" type="button">🎤 Start mic</button>
+    <div class="meter" title="Microphone level"><div class="meter-fill" id="meterFill"></div><div class="meter-mark" id="meterMark"></div></div>
+    <label class="sens">Sensitivity
+      <input type="range" id="sens" min="1" max="10" value="6" />
+    </label>
+    <button id="blowBtn" type="button" title="No mic? Click here or press Space">💨 Blow</button>
+    <button id="resetBtn" type="button" hidden>↺ Again</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
